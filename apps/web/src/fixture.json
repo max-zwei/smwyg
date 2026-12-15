@@ -26,7 +26,7 @@
       {
         "_type": "story",
         "text": {
-          "en": "First section. This example only runs locally.",
+          "en": "First section.\n\nThis example only runs locally.",
           "de": "Erster Abschnitt. Dieses Beispiel l\u00e4uft nur lokal."
         }
       },

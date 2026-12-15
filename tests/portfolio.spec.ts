@@ -7,6 +7,7 @@ test('keyboard navigation preserves section order and local images', async ({ pa
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/projects\/sample\/$/)
   await expect(page.locator('article p')).toHaveText(['First section. This example only runs locally.', 'Second section.'])
+  expect(await page.locator('article p').first().innerText()).toBe('First section.\n\nThis example only runs locally.')
   await expect(page.getByRole('img')).toHaveJSProperty('complete', true)
   expect(await page.getByRole('img').evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
   await page.locator('article a[href="/"]').click()

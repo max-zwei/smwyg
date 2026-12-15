@@ -4,6 +4,9 @@ import { load } from 'cheerio'
 import { HtmlValidate } from 'html-validate'
 
 const root = process.argv[2]
+if (root === 'apps/web/dist' && globSync('**/sample*.svg', { cwd: root }).length) {
+  throw new Error('Pilot contains the local sample SVG; exclude fixture assets before deploying')
+}
 const files = globSync('**/*.html', { cwd: root })
 if (!files.includes('index.html') || !files.some(f => f.startsWith('projects/'))) {
   throw new Error('Build must contain an index and project detail pages')

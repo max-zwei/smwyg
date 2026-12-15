@@ -14,6 +14,7 @@ export default defineConfig({
   site,
   output: 'static',
   outDir: local ? './dist-fixture' : './dist',
+  vite: { define: { 'process.env.CONTENT_SOURCE': JSON.stringify(source) } },
   integrations: [react(), sitemap()],
   image: { remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io', pathname: '/images/9d8q1wf6/production/**' }] },
   devToolbar: { enabled: false },

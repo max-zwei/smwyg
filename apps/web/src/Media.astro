@@ -1,14 +1,15 @@
 ---
 import { Image } from 'astro:assets'
-import sample from './sample.svg'
+
 import type { Project } from './model'
 import type { Locale } from './content'
 interface Props { image: Project['image']; lang: Locale }
 const { image, lang } = Astro.props
 const alt = image.alt[lang] ?? image.alt.en
+const sample = process.env.CONTENT_SOURCE === 'fixture' ? (await import('./sample.svg')).default : null
 ---
 <figure>
-  {image.url === 'fixture' ? <Image src={sample} alt={alt} /> :
+  {sample ? <Image src={sample} alt={alt} /> :
     <Image src={image.url} inferSize format="webp" alt={alt} />}
   {image.caption && <figcaption>{image.caption[lang] ?? image.caption.en}</figcaption>}
 </figure>
