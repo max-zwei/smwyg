@@ -1,0 +1,42 @@
+[
+  {
+    "_id": "fixture-only",
+    "slug": "sample",
+    "title": {
+      "en": "Example project",
+      "de": "Beispielprojekt"
+    },
+    "categories": [
+      {
+        "_id": "test-category",
+        "title": {
+          "en": "Example category",
+          "de": "Beispielkategorie"
+        }
+      }
+    ],
+    "image": {
+      "url": "fixture",
+      "alt": {
+        "en": "A circle beside a square",
+        "de": "Ein Kreis neben einem Quadrat"
+      }
+    },
+    "sections": [
+      {
+        "_type": "story",
+        "text": {
+          "en": "First section. This example only runs locally.",
+          "de": "Erster Abschnitt. Dieses Beispiel l\u00e4uft nur lokal."
+        }
+      },
+      {
+        "_type": "story",
+        "text": {
+          "en": "Second section.",
+          "de": "Zweiter Abschnitt."
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,59 @@
+---
+import { content, home, locales, type Locale } from '../content'
+import type { Project } from '../model'
+import Media from '../Media.astro'
+
+export async function getStaticPaths() {
+  const { records } = await content
+  return locales.flatMap(lang => {
+    const prefix = home(lang).slice(1)
+    return [
+      { params: { path: prefix.slice(0, -1) || undefined }, props: { lang } },
+      ...records.map(project => ({
+        params: { path: `${prefix}projects/${project.slug}` }, props: { lang, project },
+      })),
+    ]
+  })
+}
+
+interface Props { lang: Locale; project?: Project }
+const { lang, project } = Astro.props
+const { records, labels } = await content
+const index = labels[lang].projects
+const title = project ? project.title[lang] ?? project.title.en : index
+const other = lang === 'en' ? 'de' : 'en'
+const alternate = home(other) + (project ? `projects/${project.slug}/` : '')
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <main>
+      <h1>{title}</h1>
+      {project ? (
+        <article>
+          <a href={home(lang)}>{index}</a>
+          <ul>{project.categories.map(c => <li>{c.title[lang] ?? c.title.en}</li>)}</ul>
+          <Media image={project.image} lang={lang} />
+          {project.sections.map(section => section._type === 'story'
+            ? <p>{section.text[lang] ?? section.text.en}</p>
+            : <Media image={section.image} lang={lang} />)}
+        </article>
+      ) : (
+        <ul>{records.map(record => <li>
+          <a href={`${home(lang)}projects/${record.slug}/`}>{record.title[lang] ?? record.title.en}</a>
+        </li>)}</ul>
+      )}
+      <a href={alternate} lang={other} hreflang={other}>{other === 'de' ? 'Deutsch' : 'English'}</a>
+    </main>
+  </body>
+</html>
+<style is:global>
+  img, svg { max-width: 100%; height: auto; }
+  body { overflow-wrap: anywhere; }
+</style>
