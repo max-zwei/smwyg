@@ -1,0 +1,19 @@
+{
+  "name": "studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "SANITY_CLI_TELEMETRY_OPTOUT=1 sanity build",
+    "check": "tsc --noEmit && SANITY_CLI_TELEMETRY_OPTOUT=1 sanity schema validate"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sanity": "7.0.0",
+    "styled-components": "6.7.0"
+  },
+  "devDependencies": {
+    "@sanity/cli": "8.41.0"
+  }
+}

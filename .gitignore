@@ -1,0 +1,12 @@
+node_modules/
+.astro/
+.sanity/
+.wrangler/
+dist/
+dist-fixture/
+.env*
+*.log
+.DS_Store
+playwright-report/
+test-results/
+*.tsbuildinfo

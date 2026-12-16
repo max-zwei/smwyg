@@ -1,0 +1,24 @@
+{
+  "name": "web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "CONTENT_SOURCE=fixture ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "CONTENT_SOURCE=fixture ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "pilot": "CONTENT_SOURCE=published ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "check": "CONTENT_SOURCE=fixture ASTRO_TELEMETRY_DISABLED=1 astro check"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "astro": "7.5.1",
+    "@astrojs/react": "7.1.10",
+    "@astrojs/sitemap": "3.7.8",
+    "@sanity/client": "8.18.0",
+    "zod": "4.6.7",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12"
+  }
+}

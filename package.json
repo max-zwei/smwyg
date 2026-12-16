@@ -1,0 +1,40 @@
+{
+  "name": "smwyg",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": "26.12.1",
+    "npm": "12.2.2"
+  },
+  "packageManager": "npm@12.2.2",
+  "scripts": {
+    "dev": "npm run dev -w web",
+    "studio": "npm run dev -w studio",
+    "build": "npm run build -w web",
+    "build:studio": "npm run build -w studio",
+    "build:pilot": "npm run pilot -w web && node scripts/check-html.mjs apps/web/dist",
+    "check": "tsc --noEmit && npm run check -w web && npm run check -w studio",
+    "test": "vitest run apps",
+    "verify": "npm run check && npm test && npm run build && npm run build:studio && node scripts/check-html.mjs apps/web/dist-fixture && playwright test",
+    "copy:export": "node scripts/export-copy.ts"
+  },
+  "overrides": {
+    "@vercel/frameworks": {
+      "js-yaml": "3.15.3",
+      "smol-toml": "1.9.1"
+    }
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "vitest": "5.1.2",
+    "@playwright/test": "1.66.0",
+    "html-validate": "11.29.0",
+    "cheerio": "1.2.0"
+  }
+}
